@@ -1,6 +1,6 @@
 # k-cli-render
 
-K0807 · 终端样式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0807 · 终端样式 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 终端 ANSI SGR 文本样式渲染器，支持前景色/粗体/下划线，在管道或 NO_COLOR 模式下自动降级为纯文本且保证复位闭合。
 
@@ -11,7 +11,7 @@ K0807 · 终端样式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cli_render;`：
 
 ```sh
-k add kense-labs/k-cli-render --version "^0.1.0"
+k add kense-labs/k-cli-render --version "^0.1.1"
 k lock
 k audit
 ```
