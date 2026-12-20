@@ -1,0 +1,18 @@
+import std;
+import cli_render from "..";
+
+fn main() {
+    var opt = cli_render::RenderOpt { fg: 32, bold: true, tty: true, no_color: false };
+    let r = cli_render::style_text(opt, "pass");
+    assert(r.ok && r.styled && r.text.len == 15);
+
+    var pipe_opt = cli_render::RenderOpt { fg: 32, bold: true, tty: false, no_color: false };
+    let p = cli_render::style_text(pipe_opt, "pass");
+    assert(p.ok && !p.styled && p.text[..] == "pass");
+
+    var bad = cli_render::RenderOpt { fg: 99, bold: false, tty: true, no_color: false };
+    let e = cli_render::style_text(bad, "x");
+    assert(!e.ok && e.rc == 1);
+    assert(cli_render::render_diagnostic(e.rc) == "invalid_ansi_color");
+    print("E2E OK");
+}
