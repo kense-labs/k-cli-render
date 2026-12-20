@@ -14,5 +14,14 @@ fn main() {
     let e = cli_render::style_text(bad, "x");
     assert(!e.ok && e.rc == 1);
     assert(cli_render::render_diagnostic(e.rc) == "invalid_ansi_color");
+    assert(cli_render::render_diagnostic(2) == "text_too_long");
+    assert(cli_render::render_diagnostic(99) == "unknown_error");
+    var long_msg: u8[>..] = [];
+    for _ in 0..100 { long_msg.push(97); }
+    let e2 = cli_render::style_text(opt, long_msg[..]);
+    assert(!e2.ok && e2.rc == 2);
+    var plain = cli_render::RenderOpt { fg: 0, bold: false, tty: true, no_color: false };
+    let rp = cli_render::style_text(plain, "hi");
+    assert(rp.ok && !rp.styled && rp.text[..] == "hi");
     print("E2E OK");
 }

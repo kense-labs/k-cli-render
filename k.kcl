@@ -1,6 +1,6 @@
 package {
     name = "cli_render"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0807 K 终端样式 (开发与运维 / 命令行工具)"
