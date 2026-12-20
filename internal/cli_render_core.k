@@ -1,4 +1,4 @@
-namespace core;
+namespace cli_render_core;
 
 import std;
 

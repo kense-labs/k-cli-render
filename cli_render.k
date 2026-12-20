@@ -1,7 +1,7 @@
 namespace cli_render;
 
 import std;
-import .internal.core;
+import .internal.cli_render_core;
 
 struct RenderOpt {
     fg:       i64  = 0,
@@ -25,7 +25,7 @@ fn render_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn style_text(opt: RenderOpt&, msg: const u8[:]) -> StyleResult {
-    if !core::valid_fg(opt.fg) {
+    if !cli_render_core::valid_fg(opt.fg) {
         return StyleResult { ok: false, rc: 1, styled: false, .. };
     }
     if msg.len > 96 {
@@ -48,7 +48,7 @@ fn style_text(opt: RenderOpt&, msg: const u8[:]) -> StyleResult {
         if opt.fg > 0 { buf.push(59); }
     }
     if opt.fg > 0 {
-        core::append_uint(buf, opt.fg);
+        cli_render_core::append_uint(buf, opt.fg);
     }
     buf.push(109);
     buf.append(msg);
