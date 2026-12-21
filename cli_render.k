@@ -17,14 +17,14 @@ struct StyleResult {
     text:   u8[..127] = "",
 }
 
-fn render_diagnostic(rc: i64) -> const u8[:] {
+inline fn render_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ansi_color"; }
     if rc == 2 { return "text_too_long"; }
     return "unknown_error";
 }
 
-fn style_text(opt: RenderOpt&, msg: const u8[:]) -> StyleResult {
+inline fn style_text(opt: RenderOpt&, msg: const u8[:]) -> StyleResult {
     if !cli_render_core::valid_fg(opt.fg) {
         return StyleResult { ok: false, rc: 1, styled: false, .. };
     }

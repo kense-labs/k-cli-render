@@ -2,11 +2,11 @@ namespace cli_render_core;
 
 import std;
 
-fn valid_fg(fg: i64) -> bool {
+inline fn valid_fg(fg: i64) -> bool {
     return fg == 0 || (fg >= 30 && fg <= 37);
 }
 
-fn append_uint(out: u8[>..]&, n: i64) {
+inline fn append_uint(out: u8[>..]&, n: i64) {
     if n >= 10 {
         out.push((48 + n / 10) as u8);
     }
